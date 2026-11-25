@@ -9,7 +9,7 @@ title: "Eliminare l'account di Klimmeck Guide"
 ## Dall'App (il modo più rapido)
 
 1. Apri Klimmeck Guide e vai su **Impostazioni**.
-2. Tocca **«Elimina account»** e conferma.
+2. Apri **«Azioni irreversibili»**, tocca **«Elimina account»** e conferma.
 
 L'account viene eliminato subito e, alla conferma, esci dall'App.
 

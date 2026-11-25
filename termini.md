@@ -61,7 +61,7 @@ Puoi inserire contenuti tuoi: nome e background del personaggio, nomi dei compag
 
 ## 8. Sospensione e chiusura
 
-Puoi smettere di usare l'App ed **eliminare il tuo account** quando vuoi, da Impostazioni → «Elimina account» oppure come indicato nell'Informativa sulla privacy.
+Puoi smettere di usare l'App ed **eliminare il tuo account** quando vuoi, da Impostazioni → «Azioni irreversibili» → «Elimina account» oppure come indicato nell'Informativa sulla privacy.
 
 Possiamo sospendere o chiudere il tuo account, con un preavviso quando è ragionevolmente possibile, se violi questi Termini o le regole di Twitch, o se è necessario per proteggere il servizio o gli altri giocatori. In caso di chiusura perdi l'accesso al personaggio e ai beni virtuali, senza diritto a compensi.
 

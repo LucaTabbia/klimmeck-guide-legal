@@ -23,6 +23,7 @@ L'App è un progetto amatoriale e gratuito. Non è affiliata a Twitch, né spons
 | Verifica del follow | Se segui o no il canale LordReavor (serve per poter accedere al gioco) | Twitch (permesso `user:read:follows`) |
 | Punti e riscatti | Saldo di gioco in punti, riscatti delle ricompense del canale (ID della ricompensa, importo, data) | Twitch, tramite notifiche EventSub |
 | Account di gioco | Ruolo (giocatore o game master), personaggio attivo | L'App |
+| Accettazione dei documenti | La versione dei Termini di servizio e di questa informativa che hai accettato, e la data in cui l'hai accettata | Tu, quando accedi |
 | Personaggio | Nome, sesso, pronome, razza, classe, età, background, nomi dei compagni e altri testi che scrivi; progressione di gioco (livello, esperienza, ferite, oggetti, magie, quest, viaggi, lore sbloccate) | Tu, e il server di gioco |
 | Ritratto (facoltativo) | L'immagine che scegli come ritratto del personaggio | Tu, dalla galleria del dispositivo |
 | Sessione | Impronte crittografiche (hash) dei token di accesso, date di emissione e scadenza della sessione | Il server, al login |
@@ -85,7 +86,7 @@ Quando elimini l'account cancelliamo i tuoi dati entro 30 giorni, salvo quelli c
 
 Puoi eliminare il tuo account e tutti i dati collegati:
 
-- **dall'App**: Impostazioni → «Elimina account»;
+- **dall'App**: Impostazioni → «Azioni irreversibili» → «Elimina account»;
 - **senza l'App**: seguendo le istruzioni alla pagina [Eliminazione account](https://lucatabbia.github.io/klimmeck-guide-legal/elimina-account) o scrivendo a **klimmeckguide@gmail.com** dall'account Twitch con cui giochi (ti chiederemo di confermare la tua identità).
 
 Eliminare il solo personaggio dalle Impostazioni non elimina l'account: il personaggio viene archiviato e puoi crearne uno nuovo.
@@ -107,9 +108,10 @@ L'App è riservata a chi ha **almeno 14 anni** e, in ogni caso, rispetta i requi
 L'App salva sul tuo telefono:
 - i token di sessione, in un archivio cifrato del sistema (Android Keystore);
 - le preferenze delle notifiche;
+- l'accettazione dei Termini di servizio e di questa informativa (la versione accettata), per non chiedertela a ogni accesso;
 - una cache delle immagini del gioco, per caricarle più in fretta.
 
-Questi dati restano sul dispositivo: si cancellano con il logout (i token) o disinstallando l'App. L'App non usa cookie né strumenti di tracciamento.
+Questi dati restano sul dispositivo: si cancellano con il logout (i token), eliminando l'account (l'accettazione dei documenti) o disinstallando l'App. L'App non usa cookie né strumenti di tracciamento.
 
 ## 11. Permessi del dispositivo
 
