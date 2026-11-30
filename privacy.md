@@ -24,6 +24,7 @@ L'App è un progetto amatoriale e gratuito. Non è affiliata a Twitch, né spons
 | Punti e riscatti | Saldo di gioco in punti, riscatti delle ricompense del canale (ID della ricompensa, importo, data) | Twitch, tramite notifiche EventSub |
 | Account di gioco | Ruolo (giocatore o game master), personaggio attivo | L'App |
 | Accettazione dei documenti | La versione dei Termini di servizio e di questa informativa che hai accettato, e la data in cui l'hai accettata | Tu, quando accedi |
+| Ban | Solo se il tuo account viene bannato: il tuo Twitch ID, la data del ban e, se il ban è temporaneo, la data in cui termina. Nessun altro dato | Il game master, quando applica il ban |
 | Personaggio | Nome, sesso, pronome, razza, classe, età, background, nomi dei compagni e altri testi che scrivi; progressione di gioco (livello, esperienza, ferite, oggetti, magie, quest, viaggi, lore sbloccate) | Tu, e il server di gioco |
 | Ritratto (facoltativo) | L'immagine che scegli come ritratto del personaggio | Tu, dalla galleria del dispositivo |
 | Sessione | Impronte crittografiche (hash) dei token di accesso, date di emissione e scadenza della sessione | Il server, al login |
@@ -44,6 +45,7 @@ L'App è un progetto amatoriale e gratuito. Non è affiliata a Twitch, né spons
 | Moderare automaticamente i ritratti per bloccare immagini inappropriate | Legittimo interesse a mantenere il gioco sicuro e adatto a un pubblico dai 14 anni (art. 6.1.f) |
 | Inviarti notifiche push (fine viaggio, fine quest, streamer in live, imboscate…) | Consenso: il permesso di sistema e gli interruttori per categoria nelle Impostazioni (art. 6.1.a). Puoi revocarlo in qualsiasi momento. |
 | Sicurezza: limitare gli abusi, revocare sessioni compromesse, tenere un registro delle azioni del game master | Legittimo interesse alla sicurezza e all'integrità del servizio (art. 6.1.f) |
+| Impedire l'accesso, per la durata del ban, a chi è stato bannato per aver violato i Termini di servizio | Legittimo interesse alla sicurezza e all'integrità del servizio (art. 6.1.f) |
 | Rispondere a richieste delle autorità o difendere un diritto in giudizio | Obbligo di legge (art. 6.1.c) e legittimo interesse (art. 6.1.f) |
 
 Non prendiamo decisioni basate unicamente su trattamenti automatizzati che producano effetti giuridici su di te. Le regole del gioco (esiti dei combattimenti, premi) sono calcolate dal server e non hanno effetti al di fuori del gioco. La moderazione automatica del ritratto si limita a non pubblicare un'immagine e non ha altre conseguenze.
@@ -77,6 +79,7 @@ Alcuni fornitori (Twitch, Cloudinary, Google) possono trattare dati negli Stati 
 | Registro dei riscatti di punti ricevuti da Twitch | 7 giorni |
 | Token delle notifiche push | Rimosso al logout o all'eliminazione dell'account; cancellato automaticamente dopo 270 giorni senza utilizzo |
 | Registro delle azioni del game master | 90 giorni |
+| Registro dei ban (Twitch ID, data del ban, data di termine) | Fino al termine del ban, poi cancellato automaticamente; se il ban è permanente, finché il servizio resta attivo |
 | Contatori anti-abuso legati all'IP | Pochi minuti, solo in memoria |
 | Backup del database | Al massimo 30 giorni, poi sovrascritti |
 
@@ -90,6 +93,14 @@ Puoi eliminare il tuo account e tutti i dati collegati:
 - **senza l'App**: seguendo le istruzioni alla pagina [Eliminazione account](https://lucatabbia.github.io/klimmeck-guide-legal/elimina-account) o scrivendo a **klimmeckguide@gmail.com** dall'account Twitch con cui giochi (ti chiederemo di confermare la tua identità).
 
 Eliminare il solo personaggio dalle Impostazioni non elimina l'account: il personaggio viene archiviato e puoi crearne uno nuovo.
+
+### Se il tuo account viene bannato
+
+Se violi i Termini di servizio il game master può bannare il tuo account, per un periodo limitato o in modo permanente. Il ban **elimina l'account e tutti i dati collegati**, esattamente come l'eliminazione descritta sopra: personaggi (anche archiviati), progressione, saldo, ritratto, sessioni e token delle notifiche.
+
+Per poterti riconoscere e rifiutare l'accesso finché il ban dura conserviamo **soltanto il tuo Twitch ID, la data del ban e la data in cui termina** (nessuna data di termine se il ban è permanente). Non conserviamo il tuo nome utente né altri dati di gioco. Se provi ad accedere, l'App ti dice che l'account è bannato e fino a quando.
+
+Al termine di un ban temporaneo questi dati vengono cancellati automaticamente: puoi accedere di nuovo e ricominciare da zero, con un account nuovo. Se il ban è permanente restano finché il servizio è attivo. Puoi opporti a questo trattamento o chiedere che il ban venga riesaminato scrivendo a **klimmeckguide@gmail.com** (vedi il punto 8).
 
 ## 8. I tuoi diritti
 

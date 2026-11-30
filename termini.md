@@ -56,14 +56,18 @@ Puoi inserire contenuti tuoi: nome e background del personaggio, nomi dei compag
 - sfruttare bug o errori a tuo vantaggio invece di segnalarceli;
 - manomettere, decompilare o aggirare le protezioni dell'App o del server, o accedere a dati di altri giocatori;
 - sovraccaricare intenzionalmente i server o interferire con il servizio;
-- creare più account o usare l'account di qualcun altro;
+- creare più account o usare l'account di qualcun altro, anche per aggirare un ban;
 - molestare lo streamer o gli altri partecipanti attraverso il gioco.
 
 ## 8. Sospensione e chiusura
 
 Puoi smettere di usare l'App ed **eliminare il tuo account** quando vuoi, da Impostazioni → «Azioni irreversibili» → «Elimina account» oppure come indicato nell'Informativa sulla privacy.
 
-Possiamo sospendere o chiudere il tuo account, con un preavviso quando è ragionevolmente possibile, se violi questi Termini o le regole di Twitch, o se è necessario per proteggere il servizio o gli altri giocatori. In caso di chiusura perdi l'accesso al personaggio e ai beni virtuali, senza diritto a compensi.
+Possiamo **bannare** il tuo account, con un preavviso quando è ragionevolmente possibile, se violi questi Termini o le regole di Twitch, o se è necessario per proteggere il servizio o gli altri giocatori. Il ban può essere **temporaneo** (con una data di termine) o **permanente**.
+
+Il ban ha gli stessi effetti dell'eliminazione dell'account: il personaggio, quelli archiviati, i beni virtuali, il saldo in punti e il ritratto vengono eliminati e non sono recuperabili, senza diritto a compensi. Per tutta la durata del ban non puoi accedere all'App con lo stesso account Twitch: se ci provi, l'App ti indica che l'account è bannato e quando il ban termina.
+
+Al termine di un ban temporaneo puoi accedere di nuovo e **ricominciare da zero**: nulla di ciò che avevi prima viene ripristinato. Per riconoscere l'account bannato conserviamo solo il suo identificativo Twitch e le date del ban, come spiegato nell'Informativa sulla privacy. Se pensi che il ban sia un errore, scrivici a **klimmeckguide@gmail.com**.
 
 ## 9. Disponibilità del servizio
 

@@ -27,6 +27,7 @@ Scrivi a **klimmeckguide@gmail.com** con oggetto «Eliminazione account» e indi
 ## Cosa resta, e per quanto
 
 - le copie nei backup del database, sovrascritte entro 30 giorni;
-- le voci del registro delle azioni del game master che ti riguardano, cancellate automaticamente entro 90 giorni.
+- le voci del registro delle azioni del game master che ti riguardano, cancellate automaticamente entro 90 giorni;
+- solo se l'account è stato bannato: il Twitch ID e le date del ban, fino al termine del ban (se il ban è permanente, finché il servizio resta attivo). Vedi l'[Informativa sulla privacy](privacy).
 
 I punti canale che hai già convertito in valuta di gioco non vengono restituiti. I tuoi dati su Twitch non vengono toccati: per quelli vale l'[informativa di Twitch](https://www.twitch.tv/p/legal/privacy-notice/).
