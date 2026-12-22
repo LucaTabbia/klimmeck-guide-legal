@@ -73,6 +73,8 @@ Al termine di un ban temporaneo puoi accedere di nuovo e **ricominciare da zero*
 
 L'App è offerta gratuitamente, **«così com'è» e «come disponibile»**. Essendo un progetto amatoriale, non garantiamo che sia sempre disponibile, priva di errori o che non perda dati. Possiamo modificare, sospendere o interrompere l'App o parte delle sue funzioni in qualsiasi momento. In caso di chiusura definitiva cercheremo di avvisarti con almeno 30 giorni di anticipo.
 
+Il server di gioco è ospitato da Northflank e il database da MongoDB Atlas, entrambi nell'Unione Europea; immagini, notifiche e backup passano per altri fornitori. L'elenco completo, con il ruolo di ciascuno e la sede del trattamento, è nell'[Informativa sulla privacy](https://lucatabbia.github.io/klimmeck-guide-legal/privacy), al punto 4.
+
 ## 10. Proprietà intellettuale
 
 L'App, il codice, la grafica, le illustrazioni, il mondo di gioco, le lore, i nomi e i testi appartengono a noi o ai rispettivi titolari e sono protetti dalle leggi sul diritto d'autore. Ti concediamo una licenza personale, non esclusiva, non trasferibile e revocabile per usare l'App sul tuo dispositivo, per scopi personali e non commerciali.

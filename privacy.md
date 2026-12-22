@@ -59,14 +59,17 @@ Non prendiamo decisioni basate unicamente su trattamenti automatizzati che produ
 | Fornitore | Ruolo | Sede del trattamento |
 |---|---|---|
 | Twitch Interactive, Inc. | Login e punti canale. Twitch è titolare autonomo dei dati del tuo account Twitch: vedi la sua [informativa](https://www.twitch.tv/p/legal/privacy-notice/). | USA |
-| Fornitore cloud di hosting | Server e database di gioco | Unione Europea |
+| Northflank Ltd. (su infrastruttura Google Cloud) | Hosting del server di gioco | Unione Europea |
+| MongoDB, Inc. (MongoDB Atlas) | Database di gioco | Unione Europea |
+| GitHub, Inc. (GitHub Actions) | Esecuzione del backup notturno del database | USA |
+| Google Ireland Ltd. / Google LLC (Google Drive) | Archiviazione dei backup del database | UE / USA |
 | Cloudinary Ltd. | Archiviazione e distribuzione delle immagini (ritratti) | USA / UE |
 | Sightengine (Lexis SAS) | Moderazione automatica dei ritratti caricati | Francia (UE) |
 | Google Ireland Ltd. / Google LLC (Firebase Cloud Messaging) | Consegna delle notifiche push | UE / USA |
 
 ## 5. Trasferimenti fuori dall'Unione Europea
 
-Alcuni fornitori (Twitch, Cloudinary, Google) possono trattare dati negli Stati Uniti. In questi casi il trasferimento si basa sulla decisione di adeguatezza UE-USA (EU-U.S. Data Privacy Framework), per i fornitori certificati, oppure sulle Clausole contrattuali tipo approvate dalla Commissione europea (art. 46 GDPR). Puoi chiederci una copia delle garanzie scrivendo all'indirizzo di contatto.
+Il server di gioco e il database stanno nell'Unione Europea. Alcuni fornitori (Twitch, Cloudinary, Google, GitHub) possono trattare dati negli Stati Uniti. In questi casi il trasferimento si basa sulla decisione di adeguatezza UE-USA (EU-U.S. Data Privacy Framework), per i fornitori certificati, oppure sulle Clausole contrattuali tipo approvate dalla Commissione europea (art. 46 GDPR). Puoi chiederci una copia delle garanzie scrivendo all'indirizzo di contatto.
 
 ## 6. Per quanto tempo conserviamo i dati
 
