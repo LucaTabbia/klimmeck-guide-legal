@@ -1,14 +1,14 @@
 ---
-title: "Eliminare l'account di Klimmeck Guide"
+title: "Eliminare l'account di Guida di Klimmeck"
 ---
 
-# Eliminare l'account di Klimmeck Guide
+# Eliminare l'account di Guida di Klimmeck
 
-**Klimmeck Guide** è sviluppata da **Luca Tabbia**. Da questa pagina puoi chiedere l'eliminazione del tuo account e dei dati collegati.
+**Guida di Klimmeck** è sviluppata da **Luca Tabbia**. Da questa pagina puoi chiedere l'eliminazione del tuo account e dei dati collegati.
 
 ## Dall'App (il modo più rapido)
 
-1. Apri Klimmeck Guide e vai su **Impostazioni**.
+1. Apri Guida di Klimmeck e vai su **Impostazioni**.
 2. Apri **«Azioni irreversibili»**, tocca **«Elimina account»** e conferma.
 
 L'account viene eliminato subito e, alla conferma, esci dall'App.

@@ -1,12 +1,12 @@
 ---
-title: "Informativa sulla privacy — Klimmeck Guide"
+title: "Informativa sulla privacy — Guida di Klimmeck"
 ---
 
-# Informativa sulla privacy — Klimmeck Guide
+# Informativa sulla privacy — Guida di Klimmeck
 
 _Ultimo aggiornamento: [DATA DI PUBBLICAZIONE]_
 
-Questa informativa spiega quali dati personali tratta l'app **Klimmeck Guide** (di seguito «l'App»), perché, per quanto tempo e quali diritti hai. È resa ai sensi degli artt. 13 e 14 del Regolamento (UE) 2016/679 («GDPR») e del D.Lgs. 196/2003.
+Questa informativa spiega quali dati personali tratta l'app **Guida di Klimmeck** (di seguito «l'App»), perché, per quanto tempo e quali diritti hai. È resa ai sensi degli artt. 13 e 14 del Regolamento (UE) 2016/679 («GDPR») e del D.Lgs. 196/2003.
 
 ## 1. Chi è il titolare del trattamento
 

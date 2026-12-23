@@ -1,10 +1,10 @@
 ---
-title: Klimmeck Guide
+title: Guida di Klimmeck
 ---
 
-# Klimmeck Guide
+# Guida di Klimmeck
 
-Documenti legali dell'app **Klimmeck Guide**, il gioco di ruolo del canale Twitch LordReavor.
+Documenti legali dell'app **Guida di Klimmeck**, il gioco di ruolo del canale Twitch LordReavor.
 
 - [Informativa sulla privacy](privacy)
 - [Termini di servizio](termini)

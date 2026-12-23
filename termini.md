@@ -1,12 +1,12 @@
 ---
-title: "Termini di servizio — Klimmeck Guide"
+title: "Termini di servizio — Guida di Klimmeck"
 ---
 
-# Termini di servizio — Klimmeck Guide
+# Termini di servizio — Guida di Klimmeck
 
 _Ultimo aggiornamento: [DATA DI PUBBLICAZIONE]_
 
-Benvenuto in **Klimmeck Guide** («l'App»), un gioco di ruolo collegato al canale Twitch **LordReavor**. L'App è sviluppata e gestita da **Luca Tabbia** («noi»), sviluppatore indipendente e proprietario del canale, contattabile all'indirizzo **klimmeckguide@gmail.com**.
+Benvenuto in **Guida di Klimmeck** («l'App»), un gioco di ruolo collegato al canale Twitch **LordReavor**. L'App è sviluppata e gestita da **Luca Tabbia** («noi»), sviluppatore indipendente e proprietario del canale, contattabile all'indirizzo **klimmeckguide@gmail.com**.
 
 Usando l'App accetti questi Termini e dichiari di aver letto l'[Informativa sulla privacy](https://lucatabbia.github.io/klimmeck-guide-legal/privacy). Se non li accetti, non usare l'App.
 
@@ -55,6 +55,7 @@ Puoi inserire contenuti tuoi: nome e background del personaggio, nomi dei compag
 - usare bot, script, emulatori o strumenti automatici per giocare o per raccogliere punti;
 - sfruttare bug o errori a tuo vantaggio invece di segnalarceli;
 - manomettere, decompilare o aggirare le protezioni dell'App o del server, o accedere a dati di altri giocatori;
+- estrarre, copiare o riutilizzare grafica, testi, lore, suoni o dati di gioco, o interrogare i nostri server con strumenti diversi dall'App;
 - sovraccaricare intenzionalmente i server o interferire con il servizio;
 - creare più account o usare l'account di qualcun altro, anche per aggirare un ban;
 - molestare lo streamer o gli altri partecipanti attraverso il gioco.
@@ -77,7 +78,7 @@ Il server di gioco è ospitato da Northflank e il database da MongoDB Atlas, ent
 
 ## 10. Proprietà intellettuale
 
-L'App, il codice, la grafica, le illustrazioni, il mondo di gioco, le lore, i nomi e i testi appartengono a noi o ai rispettivi titolari e sono protetti dalle leggi sul diritto d'autore. Ti concediamo una licenza personale, non esclusiva, non trasferibile e revocabile per usare l'App sul tuo dispositivo, per scopi personali e non commerciali.
+L'App, il codice, la grafica, le illustrazioni, il mondo di gioco, le lore, i nomi e i testi appartengono a noi o ai rispettivi titolari e sono protetti dalle leggi sul diritto d'autore. Non puoi copiarli, modificarli, ridistribuirli né usarli per creare opere o servizi derivati. Ti concediamo una licenza personale, non esclusiva, non trasferibile e revocabile per usare l'App sul tuo dispositivo, per scopi personali e non commerciali.
 
 ## 11. Responsabilità
 
