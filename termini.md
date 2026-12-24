@@ -4,7 +4,7 @@ title: "Termini di servizio — Guida di Klimmeck"
 
 # Termini di servizio — Guida di Klimmeck
 
-_Ultimo aggiornamento: [DATA DI PUBBLICAZIONE]_
+_Ultimo aggiornamento: 24 dicembre 2026_
 
 Benvenuto in **Guida di Klimmeck** («l'App»), un gioco di ruolo collegato al canale Twitch **LordReavor**. L'App è sviluppata e gestita da **Luca Tabbia** («noi»), sviluppatore indipendente e proprietario del canale, contattabile all'indirizzo **klimmeckguide@gmail.com**.
 

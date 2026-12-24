@@ -4,7 +4,7 @@ title: "Informativa sulla privacy — Guida di Klimmeck"
 
 # Informativa sulla privacy — Guida di Klimmeck
 
-_Ultimo aggiornamento: [DATA DI PUBBLICAZIONE]_
+_Ultimo aggiornamento: 24 dicembre 2026_
 
 Questa informativa spiega quali dati personali tratta l'app **Guida di Klimmeck** (di seguito «l'App»), perché, per quanto tempo e quali diritti hai. È resa ai sensi degli artt. 13 e 14 del Regolamento (UE) 2016/679 («GDPR») e del D.Lgs. 196/2003.
 
