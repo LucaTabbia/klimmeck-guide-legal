@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<title>Segnalazioni — Guida di Klimmeck</title>
+<style>
+  :root {
+    --paper: #f3e8d0;
+    --card: #fbf6e9;
+    --field: #fffdf6;
+    --ink: #2a2018;
+    --muted: #6a5a47;
+    --line: #d8c7a3;
+    --chip: #efe3c8;
+    --accent: #7a2e1f;
+    --on-accent: #fff7ea;
+    --error: #a3261b;
+    --ok: #2f6b3a;
+    --focus: #1d5f8a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #1c1611;
+      --card: #272019;
+      --field: #1f1913;
+      --ink: #efe4cf;
+      --muted: #b5a58e;
+      --line: #4b3e2f;
+      --chip: #32291f;
+      --accent: #d0664d;
+      --on-accent: #1c1611;
+      --error: #ff9485;
+      --ok: #8fd19b;
+      --focus: #7cc1ee;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 640px; margin: 0 auto; padding: 28px 16px 72px; }
+  a { color: var(--accent); }
+  h1, h2, .kind legend { font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif; line-height: 1.2; }
+
+  .masthead { text-align: center; padding-bottom: 20px; margin-bottom: 24px; border-bottom: 3px double var(--line); }
+  .masthead .site { font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); text-decoration: none; }
+  .masthead h1 { font-size: 28px; margin: 8px 0 10px; }
+  .masthead p { margin: 0; color: var(--muted); }
+
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .card { background: var(--card); border: 1.5px solid var(--line); border-radius: 14px; padding: 20px 16px; margin-bottom: 18px; }
+  .card h2 { font-size: 22px; margin: 0 0 4px; }
+  .card > .lead { margin: 0 0 4px; color: var(--muted); font-size: 15.5px; }
+  .kind legend { font-size: 22px; font-weight: bold; padding: 0; margin-bottom: 12px; float: left; width: 100%; }
+
+  .field { margin-top: 22px; }
+  .field > label, .field > .label { display: block; font-weight: 650; margin: 0 0 4px; }
+  .optional { font-weight: 400; color: var(--muted); }
+  .hint { margin: 0 0 8px; color: var(--muted); font-size: 15px; }
+  .error { margin: 8px 0 0; color: var(--error); font-weight: 600; font-size: 15px; }
+
+  input[type="text"], input[type="email"], input[type="datetime-local"], textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    background: var(--field);
+    color: var(--ink);
+    font: inherit;
+  }
+  textarea { min-height: 120px; resize: vertical; }
+  ::placeholder { color: var(--muted); opacity: .75; }
+  input:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .invalid input[type="text"], .invalid input[type="email"], .invalid textarea { border-color: var(--error); }
+  .pair { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  .pair label { display: block; font-size: 15px; color: var(--muted); margin-bottom: 4px; }
+  @media (min-width: 480px) { .pair { grid-template-columns: 3fr 2fr; } }
+
+  .choices { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .choices.stack { flex-direction: column; }
+  .chip { position: relative; display: flex; }
+  .chip input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .chip span {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1.5px solid var(--line);
+    border-radius: 22px;
+    background: var(--chip);
+    font-size: 15.5px;
+    line-height: 1.25;
+  }
+  .chip input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+  .chip input:checked + span::before { content: "✓"; margin-right: 7px; }
+  .chip input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .invalid .chip span { border-color: var(--error); }
+
+  .kind .choices { clear: both; }
+  .kind .chip span { flex-direction: column; align-items: flex-start; padding: 14px 16px; border-radius: 14px; font-size: 17px; }
+  .kind .chip strong { font-size: 18px; }
+  .kind .chip small { font-size: 14.5px; opacity: .85; font-weight: 400; }
+  .kind .chip input:checked + span::before { content: none; }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 12px 20px;
+    border: 1.5px solid var(--accent);
+    border-radius: 12px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .button.secondary { background: transparent; color: var(--accent); min-height: 46px; }
+  .button.wide { width: 100%; }
+  .button:disabled { opacity: .6; cursor: progress; }
+
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .visually-hidden:focus-visible + .button { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .trap { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+
+  .shots { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .shots li { position: relative; aspect-ratio: 16 / 9; border: 1.5px solid var(--line); border-radius: 10px; overflow: hidden; background: #000; }
+  .shots img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .shots button {
+    position: absolute; top: 6px; right: 6px;
+    width: 38px; height: 38px;
+    border: 0; border-radius: 50%;
+    background: rgba(0, 0, 0, .72); color: #fff;
+    font-size: 18px; line-height: 1; cursor: pointer;
+  }
+  .note { margin: 12px 0 0; color: var(--muted); font-size: 15px; }
+
+  .privacy { margin: 4px 2px 16px; color: var(--muted); font-size: 14.5px; }
+  .failure { margin-top: 16px; padding: 16px; border: 1.5px solid var(--error); border-radius: 12px; background: var(--card); }
+  .failure p { margin: 0 0 12px; }
+  .failure p:first-child { font-weight: 700; color: var(--error); }
+  .failure .note { margin: 10px 0 0; }
+  .thanks { text-align: center; }
+  .thanks h2 { color: var(--ok); font-size: 26px; margin-bottom: 10px; }
+  .thanks p { margin: 0 0 20px; }
+  footer { margin-top: 28px; text-align: center; color: var(--muted); font-size: 15px; }
+</style>
+</head>
+<body>
+<main>
+  <header class="masthead">
+    <a class="site" href="./">Guida di Klimmeck</a>
+    <h1>Segnala un problema o lascia un parere</h1>
+    <p>Grazie per l'aiuto! Bastano un paio di minuti: più dettagli ci dai, prima riusciamo a sistemare.</p>
+  </header>
+
+  <noscript>
+    <p class="card">Questa pagina ha bisogno di JavaScript. In alternativa scrivi a <strong>klimmeckguide@gmail.com</strong> raccontando cosa è successo.</p>
+  </noscript>
+
+  <form id="report-form" novalidate>
+    <fieldset class="card kind">
+      <legend>Cosa vuoi dirci?</legend>
+      <div class="choices stack">
+        <label class="chip">
+          <input type="radio" name="kind" value="bug" id="kind-bug">
+          <span><strong>Qualcosa non funziona</strong><small>Un errore, un blocco, qualcosa che si vede male</small></span>
+        </label>
+        <label class="chip">
+          <input type="radio" name="kind" value="parere" id="kind-parere">
+          <span><strong>Ho un'idea o un parere</strong><small>Un suggerimento, una cosa che ti è piaciuta oppure no</small></span>
+        </label>
+      </div>
+    </fieldset>
+
+    <div class="trap" aria-hidden="true">
+      <label for="website">Lascia vuoto questo campo</label>
+      <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+    </div>
+
+    <fieldset data-kind="bug" hidden disabled>
+      <div class="card">
+        <h2>Cos'è successo</h2>
+        <p class="lead">Raccontalo come lo diresti a voce: non servono parole tecniche.</p>
+
+        <div class="field" data-field="title">
+          <label for="bug-title">In una frase, cos'è andato storto?</label>
+          <p class="hint" id="bug-title-hint">Per esempio: «L'app si chiude quando compro una pozione».</p>
+          <input type="text" id="bug-title" name="title" maxlength="120" autocomplete="off" aria-describedby="bug-title-hint">
+          <p class="error" role="alert" hidden></p>
+        </div>
+
+        <div class="field" data-field="area" role="group" aria-labelledby="bug-area-label">
+          <p class="label" id="bug-area-label">Dove ti trovavi nel gioco?</p>
+          <div class="choices" data-name="area" data-options="areas" data-type="radio"></div>
+          <p class="error" role="alert" hidden></p>
+        </div>
+
+        <div class="field" data-field="steps">
+          <label for="bug-steps">Cosa stavi facendo subito prima?</label>
+          <p class="hint" id="bug-steps-hint">Scrivi i passi uno dopo l'altro, come li spiegheresti a chi deve rifarli.</p>
+          <textarea id="bug-steps" name="steps" maxlength="4000" aria-describedby="bug-steps-hint" placeholder="1. Ho aperto il negozio di Talmvere&#10;2. Ho toccato la pozione di cura&#10;3. Ho premuto «Compra»"></textarea>
+          <p class="error" role="alert" hidden></p>
+        </div>
+
+        <div class="field" data-field="happened" role="group" aria-labelledby="bug-happened-label">
+          <p class="label" id="bug-happened-label">Cos'è successo?</p>
+          <p class="hint">Tocca le voci che c'entrano, poi aggiungi i dettagli qui sotto.</p>
+          <div class="choices" data-name="symptoms" data-options="symptoms" data-type="checkbox"></div>
+          <label class="visually-hidden" for="bug-happened">Dettagli su cosa è successo</label>
+          <textarea id="bug-happened" name="happened" maxlength="4000" style="margin-top:12px" placeholder="Per esempio: lo schermo è diventato nero e l'app si è chiusa. Se è comparso un messaggio, scrivi cosa diceva."></textarea>
+          <p class="error" role="alert" hidden></p>
+        </div>
+
+        <div class="field" data-field="expected">
+          <label for="bug-expected">Cosa ti aspettavi che succedesse? <span class="optional">(facoltativo)</span></label>
+          <textarea id="bug-expected" name="expected" maxlength="2000" style="min-height:84px" placeholder="Per esempio: che la pozione finisse nello zaino"></textarea>
+        </div>
+
+        <div class="field" data-field="frequency" role="group" aria-labelledby="bug-frequency-label">
+          <p class="label" id="bug-frequency-label">Ti succede ogni volta? <span class="optional">(facoltativo)</span></p>
+          <div class="choices" data-name="frequency" data-options="frequency" data-type="radio"></div>
+        </div>
+
+        <div class="field" data-field="severity" role="group" aria-labelledby="bug-severity-label">
+          <p class="label" id="bug-severity-label">Riesci a continuare a giocare? <span class="optional">(facoltativo)</span></p>
+          <div class="choices stack" data-name="severity" data-options="severity" data-type="radio"></div>
+        </div>
+
+        <div class="field" data-field="when">
+          <label for="bug-when">Quando è successo, più o meno?</label>
+          <p class="hint" id="bug-when-hint">Va bene anche a occhio: ci serve per ritrovare l'errore nei registri del server.</p>
+          <input type="datetime-local" id="bug-when" name="when" aria-describedby="bug-when-hint">
+        </div>
+
+        <div class="field" data-field="connection" role="group" aria-labelledby="bug-connection-label">
+          <p class="label" id="bug-connection-label">Come eri collegato a internet in quel momento? <span class="optional">(facoltativo)</span></p>
+          <div class="choices" data-name="connection" data-options="connection" data-type="radio"></div>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset data-kind="parere" hidden disabled>
+      <div class="card">
+        <h2>Il tuo parere</h2>
+        <p class="lead">Idee, critiche e complimenti: ci serve tutto.</p>
+
+        <div class="field" data-field="topic" role="group" aria-labelledby="parere-topic-label">
+          <p class="label" id="parere-topic-label">Di cosa si tratta? <span class="optional">(facoltativo)</span></p>
+          <div class="choices" data-name="topic" data-options="topics" data-type="radio"></div>
+        </div>
+
+        <div class="field" data-field="area" role="group" aria-labelledby="parere-area-label">
+          <p class="label" id="parere-area-label">Di quale parte del gioco parli? <span class="optional">(facoltativo)</span></p>
+          <div class="choices" data-name="area" data-options="areas" data-type="radio"></div>
+        </div>
+
+        <div class="field" data-field="story">
+          <label for="parere-story">Raccontaci</label>
+          <p class="hint" id="parere-story-hint">Cosa cambieresti, cosa ti è piaciuto, cosa ti ha confuso: scrivi liberamente.</p>
+          <textarea id="parere-story" name="story" maxlength="4000" style="min-height:160px" aria-describedby="parere-story-hint"></textarea>
+          <p class="error" role="alert" hidden></p>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset data-kind="comune" hidden disabled>
+      <div class="card">
+        <h2>Screenshot <span class="optional" style="font-family:inherit;font-size:16px">(facoltativo)</span></h2>
+        <p class="lead">Un'immagine vale più di mille parole: se puoi, allegane una.</p>
+        <p class="hint" style="margin-top:10px">Per fare uno screenshot premi insieme il tasto di accensione e «volume giù», poi sceglilo qui dalla galleria.</p>
+        <input class="visually-hidden" type="file" id="shots-input" accept="image/*" multiple>
+        <label class="button secondary" for="shots-input" id="shots-add">Aggiungi screenshot</label>
+        <ul class="shots" id="shots-list" hidden></ul>
+        <p class="note" id="shots-note" role="status" hidden></p>
+        <p class="note">Hai registrato un video? Mandalo a <strong>klimmeckguide@gmail.com</strong> con la stessa frase nell'oggetto.</p>
+      </div>
+
+      <div class="card">
+        <h2>Tu e il tuo telefono</h2>
+        <p class="lead">Ci serve per ritrovare il tuo personaggio e capire su quali telefoni capita.</p>
+
+        <div class="field" data-field="twitch">
+          <label for="twitch">Il tuo nome utente Twitch <span class="optional" data-optional-for="parere">(facoltativo)</span></label>
+          <p class="hint" id="twitch-hint">Quello con cui accedi al gioco.</p>
+          <input type="text" id="twitch" name="twitch" maxlength="40" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="twitch-hint">
+          <p class="error" role="alert" hidden></p>
+        </div>
+
+        <div class="field" data-field="character">
+          <label for="character">Nome del personaggio <span class="optional">(facoltativo)</span></label>
+          <input type="text" id="character" name="character" maxlength="60" autocomplete="off">
+        </div>
+
+        <div class="field" data-field="appVersion">
+          <label for="appVersion">Versione dell'app <span class="optional">(facoltativo)</span></label>
+          <p class="hint" id="appVersion-hint">Tieni premuta l'icona della Guida di Klimmeck e tocca «Informazioni app»: la versione è in fondo alla pagina. Se non la trovi, lascia vuoto.</p>
+          <input type="text" id="appVersion" name="appVersion" maxlength="60" autocomplete="off" placeholder="Per esempio 1.0.5" aria-describedby="appVersion-hint">
+        </div>
+
+        <div class="field" data-field="phone" role="group" aria-labelledby="phone-label">
+          <p class="label" id="phone-label">Telefono su cui giochi <span class="optional">(facoltativo)</span></p>
+          <p class="hint" id="phone-hint">Li trovi in Impostazioni → Informazioni sul telefono. Se non li sai, lascia vuoto.</p>
+          <div class="pair">
+            <div>
+              <label for="phoneModel">Marca e modello</label>
+              <input type="text" id="phoneModel" name="phoneModel" maxlength="60" autocomplete="off" placeholder="Per esempio Samsung Galaxy A54">
+            </div>
+            <div>
+              <label for="androidVersion">Versione di Android</label>
+              <input type="text" id="androidVersion" name="androidVersion" maxlength="60" autocomplete="off" inputmode="decimal" placeholder="Per esempio 14">
+            </div>
+          </div>
+        </div>
+
+        <div class="field" data-field="email">
+          <label for="email">La tua email <span class="optional">(facoltativo)</span></label>
+          <p class="hint" id="email-hint">Solo se vuoi che ti scriviamo per chiederti chiarimenti.</p>
+          <input type="email" id="email" name="email" maxlength="254" autocomplete="email" aria-describedby="email-hint">
+          <p class="error" role="alert" hidden></p>
+        </div>
+      </div>
+
+      <p class="privacy">Quello che scrivi, gli screenshot che alleghi e alcuni dati tecnici del dispositivo da cui scrivi (browser, schermo, lingua, fuso orario) arrivano per email allo sviluppatore e servono solo a correggere e migliorare il gioco: non vengono pubblicati. Leggi l'<a href="privacy">informativa sulla privacy</a>.</p>
+
+      <button class="button wide" type="submit" id="send-button">Invia la segnalazione</button>
+
+      <div class="failure" id="failure" tabindex="-1" role="alert" hidden>
+        <p>Non sono riuscito a inviare la segnalazione.</p>
+        <p>Quello che hai scritto è salvo. Controlla la connessione e premi di nuovo «Invia», oppure mandala con la tua app di posta.</p>
+        <a class="button secondary" id="mail-link" href="mailto:klimmeckguide@gmail.com">Mandala per email</a>
+        <p class="note">Nella mail trovi già tutto il testo: gli screenshot allegali tu.</p>
+      </div>
+    </fieldset>
+  </form>
+
+  <section class="card thanks" id="thanks" tabindex="-1" hidden>
+    <h2>Segnalazione inviata. Grazie!</h2>
+    <p>È arrivata allo sviluppatore. Se hai lasciato la tua email e servono chiarimenti, ti scriviamo lì.</p>
+    <button class="button" type="button" id="another-button">Invia un'altra segnalazione</button>
+  </section>
+
+  <footer>Preferisci scrivere una mail? <strong>klimmeckguide@gmail.com</strong></footer>
+</main>
+
+<script>
+(() => {
+  'use strict';
+
+  // Indirizzo dell'applicazione web dello script Google (_apps-script/Code.gs).
+  const ENDPOINT = 'https://script.google.com/macros/s/AKfycbzBAzMo2vOgm6HYOSz60eo7oTOKmKnwqQOzJOs-iCEPYZImrstxJ2o7ACFSSagniu_g/exec';
+  const CONTACT = 'klimmeckguide@gmail.com';
+  const DRAFT_KEY = 'klimmeck-segnalazione-bozza';
+  const DRAFT_DELAY_MS = 400;
+  const SEND_TIMEOUT_MS = 90000;
+  const MAX_IMAGES = 4;
+  const MAX_IMAGE_SIDE = 1920;
+  const JPEG_QUALITY = 0.82;
+  const EXCERPT_CHARS = 70;
+  const LINK_VALUE_CHARS = 60;
+  const EMPTY_VALUE = '—';
+  const EMAIL_PATTERN = /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[^\s@<>"',;]+$/;
+  const READABLE_DATE = { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' };
+
+  const KIND_LABELS = { bug: 'Bug', parere: 'Parere' };
+  const LINK_PARAMETERS = { v: 'appVersion', modello: 'phoneModel', android: 'androidVersion' };
+
+  // Una voce è il testo mostrato, oppure [valore scritto nella mail, testo mostrato].
+  const OPTIONS = {
+    areas: [
+      'Accesso con Twitch', 'Creazione del personaggio', 'Tutorial di Reavor', 'Mappa e viaggio',
+      'Strada della città', 'Tabellone delle quest', 'Negozio', 'Locanda', 'Stalla e compagni',
+      'Stanza o accampamento', 'Equipaggiamento', 'Cassa', 'Diario', 'Libreria e manuale', 'Profilo',
+      'Impostazioni', 'Esito di una quest', 'Notifiche', 'Suoni e musica', ['Altro', 'Altro / non so'],
+    ],
+    symptoms: [
+      "L'app si è chiusa da sola", 'Lo schermo è rimasto bloccato', 'Caricamento che non finisce',
+      "È comparso un messaggio d'errore", 'Qualcosa si vede male', 'Numeri o oggetti sbagliati',
+      'Problema con suoni o musica', 'Notifica non arrivata',
+    ],
+    frequency: ['Sempre', 'Ogni tanto', 'Una volta sola', ['Non riprovato', 'Non ho riprovato']],
+    severity: [
+      ['Bloccante', 'No, non riesco ad andare avanti'],
+      ['Fastidioso', 'Sì, ma dà fastidio'],
+      ['Minore', 'Sì, è una piccolezza'],
+    ],
+    connection: ['Wi-Fi', 'Dati mobili', 'Non so'],
+    topics: [
+      "Un'idea nuova", 'Qualcosa da migliorare', 'Qualcosa che mi è piaciuto',
+      'Difficoltà e bilanciamento', 'Testi e dialoghi', 'Altro',
+    ],
+  };
+
+  // [campo, controllo superato?, messaggio se non lo è]
+  const RULES = {
+    bug: [
+      ['title', (answers) => answers.text('title'), 'Scrivi in una frase cosa è andato storto.'],
+      ['area', (answers) => answers.text('area'), 'Scegli dove ti trovavi: va bene anche «Altro / non so».'],
+      ['steps', (answers) => answers.text('steps'), 'Raccontaci cosa stavi facendo, anche in due parole.'],
+      ['happened', (answers) => answers.text('happened') || answers.list('symptoms').length,
+        'Tocca una delle voci oppure descrivi cosa è successo.'],
+      ['twitch', (answers) => answers.text('twitch'), 'Scrivi il tuo nome utente Twitch: ci serve per ritrovare il tuo personaggio.'],
+    ],
+    parere: [
+      ['story', (answers) => answers.text('story'), 'Scrivi qui il tuo parere o la tua idea.'],
+    ],
+    comune: [
+      ['email', (answers) => !answers.text('email') || EMAIL_PATTERN.test(answers.text('email')),
+        "Controlla l'indirizzo email: sembra incompleto."],
+    ],
+  };
+
+  const form = document.getElementById('report-form');
+  const sendButton = document.getElementById('send-button');
+  const failureBox = document.getElementById('failure');
+  const thanksBox = document.getElementById('thanks');
+  const shotsInput = document.getElementById('shots-input');
+  const shotsList = document.getElementById('shots-list');
+  const shotsNote = document.getElementById('shots-note');
+  const shotsAdd = document.getElementById('shots-add');
+  const screenshots = [];
+  let draftTimer;
+
+  // ---------- Domande a scelta ----------
+
+  function renderChoices() {
+    form.querySelectorAll('.choices[data-options]').forEach((group) => {
+      const { name, options, type } = group.dataset;
+      const idPrefix = group.closest('[data-kind]').dataset.kind + '-' + name;
+      OPTIONS[options].forEach((option, index) => group.append(choice(type, name, option, idPrefix + '-' + index)));
+    });
+  }
+
+  function choice(type, name, option, id) {
+    const [value, label] = Array.isArray(option) ? option : [option, option];
+    const input = Object.assign(document.createElement('input'), { type, name, value, id });
+    const text = Object.assign(document.createElement('span'), { textContent: label });
+    const chip = Object.assign(document.createElement('label'), { className: 'chip' });
+    chip.append(input, text);
+    return chip;
+  }
+
+  function showKind(kind) {
+    form.querySelectorAll('fieldset[data-kind]').forEach((block) => {
+      const active = block.dataset.kind === kind || block.dataset.kind === 'comune';
+      block.hidden = !active;
+      block.disabled = !active;
+    });
+    form.querySelectorAll('[data-optional-for]').forEach((mark) => {
+      mark.hidden = mark.dataset.optionalFor !== kind;
+    });
+  }
+
+  // ---------- Valori di partenza ----------
+
+  function toDateTimeInputValue(date) {
+    const local = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
+    return local.toISOString().slice(0, 16);
+  }
+
+  function startWhenFromNow() {
+    const now = toDateTimeInputValue(new Date());
+    form.elements.when.value = now;
+    form.elements.when.max = now;
+  }
+
+  function applyLinkParameters() {
+    const parameters = new URLSearchParams(location.search);
+    Object.entries(LINK_PARAMETERS).forEach(([parameter, field]) => {
+      const value = parameters.get(parameter);
+      if (value) form.elements[field].value = value.slice(0, LINK_VALUE_CHARS);
+    });
+  }
+
+  async function detectPhone() {
+    const hints = navigator.userAgentData;
+    if (hints && hints.getHighEntropyValues) {
+      const details = await hints.getHighEntropyValues(['model', 'platformVersion']);
+      if (details.platform !== 'Android') return {};
+      return { model: details.model, android: majorVersion(details.platformVersion) };
+    }
+    // Senza i «client hints» il modello nello user agent non è affidabile: si tiene solo Android.
+    const version = navigator.userAgent.match(/Android (\d+)/);
+    return version ? { android: version[1] } : {};
+  }
+
+  function majorVersion(version) {
+    return String(version || '').split('.')[0];
+  }
+
+  function fillIfEmpty(field, value) {
+    const input = form.elements[field];
+    if (!value || input.value) return false;
+    input.value = value;
+    return true;
+  }
+
+  async function fillDetectedPhone() {
+    try {
+      const phone = await detectPhone();
+      const filled = [fillIfEmpty('phoneModel', phone.model), fillIfEmpty('androidVersion', phone.android)];
+      if (filled.some(Boolean)) {
+        document.getElementById('phone-hint').textContent =
+          'Li ho letti da questo telefono: se giochi su un altro, correggili.';
+      }
+    } catch (error) {
+      // Il browser non li dichiara: restano da scrivere a mano.
+    }
+  }
+
+  // ---------- Bozza ----------
+
+  function saveDraft() {
+    const draft = {};
+    for (const [name, value] of new FormData(form)) {
+      if (typeof value !== 'string' || name === 'website') continue;
+      (draft[name] = draft[name] || []).push(value);
+    }
+    try {
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+    } catch (error) {
+      // Memoria del browser non disponibile: si prosegue senza bozza.
+    }
+  }
+
+  function scheduleDraft() {
+    clearTimeout(draftTimer);
+    draftTimer = setTimeout(saveDraft, DRAFT_DELAY_MS);
+  }
+
+  function readDraft() {
+    try {
+      return JSON.parse(localStorage.getItem(DRAFT_KEY)) || {};
+    } catch (error) {
+      return {};
+    }
+  }
+
+  function forgetDraft() {
+    clearTimeout(draftTimer);
+    try {
+      localStorage.removeItem(DRAFT_KEY);
+    } catch (error) {
+      // Niente da cancellare.
+    }
+  }
+
+  function restoreDraft() {
+    const draft = readDraft();
+    const kind = draft.kind && draft.kind[0];
+    if (!KIND_LABELS[kind]) return;
+    form.elements.kind.value = kind;
+    showKind(kind);
+    Array.from(form.elements).forEach((element) => {
+      const values = draft[element.name];
+      if (!Array.isArray(values) || element.name === 'kind' || element.matches(':disabled')) return;
+      if (element.type === 'radio' || element.type === 'checkbox') element.checked = values.includes(element.value);
+      else element.value = values[0];
+    });
+  }
+
+  // ---------- Screenshot ----------
+
+  function loadImage(file) {
+    if (window.createImageBitmap) return createImageBitmap(file);
+    return new Promise((resolve, reject) => {
+      const image = new Image();
+      image.onload = () => resolve(image);
+      image.onerror = reject;
+      image.src = URL.createObjectURL(file);
+    });
+  }
+
+  async function toJpegDataUrl(file) {
+    const image = await loadImage(file);
+    const scale = Math.min(1, MAX_IMAGE_SIDE / Math.max(image.width, image.height));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(image.width * scale));
+    canvas.height = Math.max(1, Math.round(image.height * scale));
+    const context = canvas.getContext('2d');
+    context.fillStyle = '#fff';
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.drawImage(image, 0, 0, canvas.width, canvas.height);
+    return canvas.toDataURL('image/jpeg', JPEG_QUALITY);
+  }
+
+  async function addScreenshots(files) {
+    const notes = [];
+    for (const file of files) {
+      if (screenshots.length >= MAX_IMAGES) {
+        notes.push('Puoi allegare al massimo ' + MAX_IMAGES + ' screenshot.');
+        break;
+      }
+      try {
+        screenshots.push(await toJpegDataUrl(file));
+      } catch (error) {
+        notes.push('Non riesco a leggere «' + file.name + '»: prova con un altro file.');
+      }
+    }
+    renderScreenshots(notes.join(' '));
+  }
+
+  function renderScreenshots(note) {
+    shotsList.replaceChildren(...screenshots.map(screenshotItem));
+    shotsList.hidden = screenshots.length === 0;
+    shotsAdd.hidden = screenshots.length >= MAX_IMAGES;
+    shotsNote.textContent = note || '';
+    shotsNote.hidden = !note;
+  }
+
+  function screenshotItem(dataUrl, index) {
+    const number = index + 1;
+    const image = Object.assign(document.createElement('img'), { src: dataUrl, alt: 'Screenshot ' + number });
+    const remove = Object.assign(document.createElement('button'), { type: 'button', textContent: '✕' });
+    remove.setAttribute('aria-label', 'Togli lo screenshot ' + number);
+    remove.addEventListener('click', () => {
+      screenshots.splice(index, 1);
+      renderScreenshots();
+    });
+    const item = document.createElement('li');
+    item.append(image, remove);
+    return item;
+  }
+
+  // ---------- Risposte e controlli ----------
+
+  function readAnswers() {
+    const data = new FormData(form);
+    return {
+      text: (name) => String(data.get(name) || '').trim(),
+      list: (name) => data.getAll(name),
+    };
+  }
+
+  function findProblems(kind, answers) {
+    return RULES[kind].concat(RULES.comune)
+      .filter(([, passes]) => !passes(answers))
+      .map(([name, , message]) => ({ name, message }));
+  }
+
+  function visibleField(name) {
+    return form.querySelector('fieldset[data-kind]:not([hidden]) [data-field="' + name + '"]');
+  }
+
+  function clearProblem(field) {
+    field.classList.remove('invalid');
+    const error = field.querySelector('.error');
+    if (error) error.hidden = true;
+  }
+
+  function showProblems(problems) {
+    form.querySelectorAll('.field.invalid').forEach(clearProblem);
+    problems.forEach(({ name, message }) => {
+      const field = visibleField(name);
+      const error = field.querySelector('.error');
+      field.classList.add('invalid');
+      error.textContent = message;
+      error.hidden = false;
+    });
+    if (!problems.length) return;
+    const first = visibleField(problems[0].name);
+    first.scrollIntoView({ block: 'center' });
+    const control = first.querySelector('input, textarea');
+    if (control) control.focus({ preventScroll: true });
+  }
+
+  // ---------- Dalla risposta alla mail ----------
+
+  function readableDate(value) {
+    const date = new Date(value);
+    if (!value || Number.isNaN(date.getTime())) return value;
+    return date.toLocaleString('it-IT', READABLE_DATE);
+  }
+
+  function excerpt(text) {
+    const firstLine = text.split('\n')[0].trim();
+    return firstLine.length > EXCERPT_CHARS ? firstLine.slice(0, EXCERPT_CHARS).trimEnd() + '…' : firstLine;
+  }
+
+  function describeBug(answers) {
+    const happened = [answers.list('symptoms').join(', '), answers.text('happened')].filter(Boolean).join('\n');
+    return {
+      tag: answers.text('severity'),
+      area: answers.text('area'),
+      title: answers.text('title'),
+      sections: [
+        { title: 'Riepilogo', fields: [
+          ['Cosa è andato storto', answers.text('title')],
+          ['Dove', answers.text('area')],
+          ['Gravità', answers.text('severity')],
+          ['Quanto spesso', answers.text('frequency')],
+          ['Quando', readableDate(answers.text('when'))],
+          ['Connessione', answers.text('connection')],
+        ] },
+        { title: 'Come riprodurlo', fields: [
+          ['Cosa stava facendo', answers.text('steps')],
+          ['Cosa è successo', happened],
+          ['Cosa si aspettava', answers.text('expected')],
+        ] },
+      ],
+    };
+  }
+
+  function describeParere(answers) {
+    const story = answers.text('story');
+    return {
+      tag: answers.text('topic'),
+      area: answers.text('area'),
+      title: excerpt(story),
+      sections: [
+        { title: 'Parere', fields: [
+          ['Tipo', answers.text('topic')],
+          ['Parte del gioco', answers.text('area')],
+          ['Racconto', story],
+        ] },
+      ],
+    };
+  }
+
+  function playerSection(answers) {
+    return { title: 'Chi scrive', fields: [
+      ['Nome utente Twitch', answers.text('twitch')],
+      ['Personaggio', answers.text('character')],
+      ['Email', answers.text('email')],
+    ] };
+  }
+
+  function phoneSection(answers) {
+    return { title: 'Telefono e app', fields: [
+      ["Versione dell'app", answers.text('appVersion')],
+      ['Telefono', answers.text('phoneModel')],
+      ['Android', answers.text('androidVersion')],
+    ] };
+  }
+
+  function technicalSection() {
+    return { title: 'Dati tecnici di chi scrive', fields: [
+      ['Browser', navigator.userAgent],
+      ['Schermo', screen.width + '×' + screen.height + ' @' + window.devicePixelRatio + 'x'],
+      ['Lingua', navigator.language],
+      ['Fuso orario', Intl.DateTimeFormat().resolvedOptions().timeZone],
+      ['Inviata il', readableDate(new Date().toISOString())],
+    ] };
+  }
+
+  function subjectLine(kind, { tag, area, title }) {
+    const label = [KIND_LABELS[kind], tag].filter(Boolean).join(' · ');
+    return '[' + label + '] ' + [area, title].filter(Boolean).join(' — ');
+  }
+
+  function buildReport(kind, answers) {
+    const description = kind === 'bug' ? describeBug(answers) : describeParere(answers);
+    return {
+      subject: subjectLine(kind, description),
+      replyTo: answers.text('email'),
+      sections: description.sections.concat(playerSection(answers), phoneSection(answers), technicalSection()),
+      images: screenshots.map((dataUrl) => dataUrl.split(',')[1]),
+      website: answers.text('website'),
+    };
+  }
+
+  function mailLink(report) {
+    const body = report.sections
+      .map((section) => [section.title.toUpperCase()]
+        .concat(section.fields.map(([label, value]) => label + ': ' + (value || EMPTY_VALUE)))
+        .join('\n'))
+      .join('\n\n');
+    return 'mailto:' + CONTACT + '?subject=' + encodeURIComponent(report.subject) + '&body=' + encodeURIComponent(body);
+  }
+
+  // ---------- Invio ----------
+
+  async function send(report) {
+    if (!ENDPOINT) throw new Error('indirizzo di invio non impostato');
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), SEND_TIMEOUT_MS);
+    try {
+      // text/plain evita la richiesta di verifica (preflight), che lo script Google non sa servire.
+      const response = await fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(report),
+        signal: controller.signal,
+      });
+      const result = await response.json();
+      if (!result.ok) throw new Error(result.error || 'rifiutata');
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+
+  function setSending(sending) {
+    sendButton.disabled = sending;
+    sendButton.textContent = sending ? 'Invio in corso…' : 'Invia la segnalazione';
+  }
+
+  function showThanks() {
+    forgetDraft();
+    form.hidden = true;
+    thanksBox.hidden = false;
+    thanksBox.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }
+
+  function showFailure(report) {
+    document.getElementById('mail-link').href = mailLink(report);
+    failureBox.hidden = false;
+    failureBox.focus({ preventScroll: true });
+    failureBox.scrollIntoView({ block: 'center' });
+  }
+
+  async function deliver(report) {
+    failureBox.hidden = true;
+    setSending(true);
+    try {
+      await send(report);
+      showThanks();
+    } catch (error) {
+      showFailure(report);
+    } finally {
+      setSending(false);
+    }
+  }
+
+  // ---------- Eventi ----------
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const kind = form.elements.kind.value;
+    const answers = readAnswers();
+    const problems = findProblems(kind, answers);
+    showProblems(problems);
+    if (!problems.length) deliver(buildReport(kind, answers));
+  });
+
+  form.addEventListener('input', (event) => {
+    const field = event.target.closest('.field');
+    if (field) clearProblem(field);
+    scheduleDraft();
+  });
+
+  form.addEventListener('change', (event) => {
+    if (event.target.name === 'kind') showKind(event.target.value);
+  });
+
+  shotsInput.addEventListener('change', async () => {
+    await addScreenshots(Array.from(shotsInput.files));
+    shotsInput.value = '';
+  });
+
+  document.getElementById('another-button').addEventListener('click', () => location.reload());
+
+  renderChoices();
+  startWhenFromNow();
+  restoreDraft();
+  applyLinkParameters();
+  fillDetectedPhone();
+})();
+</script>
+</body>
+</html>
